@@ -4,7 +4,7 @@
 
 **Give it a beauty product and a business goal. It picks a creative direction, casts a fictional model, plans the whole set of shots, then makes the images with Codex's built-in image generation.**
 
-![Six published examples: blush balm, lipstick, cleansing oil in three directions, fragrance](examples/images/hero.jpg)
+![Six published examples: blush balm, lipstick, cleansing oil in two directions, fragrance in two directions](examples/images/hero.jpg)
 
 These six images are taken from the public examples below (each example image was made once and not retouched). [All examples](#examples) · [Download the latest release](../../releases/latest) · [First-use feedback](../../issues/new?template=first_use.md)
 
