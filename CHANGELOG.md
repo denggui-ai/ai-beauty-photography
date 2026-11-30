@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.9
+
+- No change to the Skill itself.
+- README: a first screen with a 3×2 grid of six published example images (no new images), and a three-step start: install from the Release zip, one request that shows directions without generating, then one image.
+- New English README (`README.en.md`), translated from the Chinese README, plus a note on getting replies in English; the two link to each other.
+- Release assets: `ai-beauty-photography-v0.1.9.zip` (the Skill folder with the MIT licence) and its `.sha256`.
+- New issue template for first-use feedback (Chinese and English).
+
 ## v0.1.8
 
 - Skill: when a person or hand will appear with the product and its size is unknown, the Skill now asks for the real size and the template carries a likely size (one text-only A/B run: the new version asked for the bottle height, the old one did not; estimating an unknown size is untested) (`SKILL.md` step 1; `references/prompt-templates.md` product blank). Total length unchanged (1691 words).

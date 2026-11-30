@@ -1,6 +1,40 @@
+简体中文 · [English](README.en.md)
+
 # AI Beauty Photography · 美妆商业摄影导演 Skill（Codex）
 
-> A Codex Skill that directs commercial beauty photography: it turns a beauty product and a business goal into a cast synthetic model, a campaign plan and shot-by-shot direction, then uses Codex's built-in image generation and checks the results. Model-led campaigns across all beauty categories, with product-only, texture and swatch shots when the task needs them.
+**给一款美妆产品和一句商业目标，它替你定创意方向、选虚构模特、规划整组镜头，再用 Codex 自带的图像生成出片。**
+
+![六张已公开案例：腮红膏、口红、卸妆油两个方向、香水两个方向](examples/images/hero.jpg)
+
+以上 6 张选自下方的公开案例（案例里每张只出 1 次、未修图）。[看全部案例](#案例) · [下载最新版](../../releases/latest) · [首次使用反馈](../../issues/new?template=first_use.md)
+
+> A Codex Skill that directs commercial beauty photography: it turns a beauty product and a business goal into a cast synthetic model, a campaign plan and shot-by-shot direction, then uses Codex's built-in image generation and checks the results. English: [README.en.md](README.en.md).
+
+## 三步上手
+
+需要 Codex。Skill 是给代理读的纯文字说明，不含模型、API Key 或生图额度；**第一句话不出图，可以先看它怎么想。**
+
+**1. 安装**
+
+从[最新 Release](../../releases/latest) 下载 `ai-beauty-photography-<版本>.zip` 和同名的 `.sha256`，放在同一目录校验并解压：
+
+```sh
+shasum -a 256 -c ai-beauty-photography-<版本>.zip.sha256
+unzip ai-beauty-photography-<版本>.zip
+```
+
+把解压出的整个 `ai-beauty-photography/` 目录（含 `SKILL.md`）放到 Codex 能读取 Skill 的位置，例如项目内的 `.agents/skills/ai-beauty-photography/`，具体目录以 Codex 当前文档为准。已有旧版时先备份再替换；开新会话后确认 Skill 确实被加载。
+
+**2. 复制一句话，先不出图**
+
+> 使用 $ai-beauty-photography：为一款蜜桃色腮红膏策划小红书首图，目标消费者 25–35 岁女性，品牌定位轻熟、自然。先给 2–3 个方向，不要出图。
+
+你应该看到 2–3 个差别明显的方向，每个方向写清真实地点与时刻、人物与构图，还没有图。如果它直接出了图，或者看起来没加载 Skill，请回到第 1 步检查安装。
+
+**3. 挑一个方向，出 1 张**
+
+回复"用方向 1 出 1 张"。宿主没有原生图像生成时，改说"只给方向 1 的完整提示词，不出图"，拿到你已有的生图工具里用。下一次可以附上自己的产品照片，并写明哪些外观不能改。用完欢迎填[首次使用反馈](../../issues/new?template=first_use.md)，装不上、没有生图能力也请告诉我们。
+
 
 ## 它做什么
 
@@ -20,18 +54,6 @@
 - 不修改真实产品的包装、Logo、标签，也不合成最终的产品图；不保证 SKU 文字和标签完全还原。
 - 不保证跨镜头的人脸完全一致：同一系列以第一张通过的人物图作为身份参考，并在每张图上检查漂移。
 - 不调用外部 API，不需要 API Key，只使用当前 Codex 宿主自带的图像能力。
-
-## 安装
-
-把 `ai-beauty-photography/` 目录放到 Codex 能读取 Skill 的位置，例如项目内的 `.agents/skills/ai-beauty-photography/`。具体目录以 Codex 当前文档为准。
-
-## 用法示例
-
-在 Codex 里直接描述任务即可，例如：
-
-> 为一款蜜桃色腮红膏策划一组商业图，用于电商详情页和小红书，目标消费者是 25–35 岁女性，品牌定位轻熟、自然。
-
-开放式的需求下，Skill 通常先给出 2–3 个有差异的创意方向；方向确定后选角、规划整组图片并逐张写短提示词，再生成和检查图片。
 
 ## 目录
 
