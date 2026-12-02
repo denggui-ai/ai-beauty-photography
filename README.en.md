@@ -4,9 +4,9 @@
 
 **Give it a beauty product and a business goal. It picks a creative direction, casts a fictional model, plans the whole set of shots, then makes the images with Codex's built-in image generation.**
 
-![Six published examples: blush balm, lipstick, cleansing oil in two directions, fragrance in two directions](examples/images/hero.jpg)
+![Top row: original-template lipstick ad, existing-packaging serum ad, exact-text lipstick ad. Bottom row: text-free blush, cleansing oil and fragrance photography](examples/images/hero.jpg)
 
-These six images are taken from the public examples below (each example image was made once and not retouched). [All examples](#examples) · [Download the latest release](../../releases/latest) · [First-use feedback](../../issues/new?template=first_use.md)
+The top row shows three ad-concept uses in v0.2.0; the bottom row shows default text-free photography. None of these six images was retouched; each case page explains how it was generated. [New ad examples](examples/ad-concepts.md) · [All examples](#examples) · [Download the latest release](../../releases/latest) · [First-use feedback](../../issues/new?template=first_use.md)
 
 ## Get started in three steps
 
@@ -78,7 +78,7 @@ It covers all beauty categories (lips, eyes, base, skincare, beauty tools, fragr
 | `ai-beauty-photography/USAGE.md` | Short usage notes |
 | `ai-beauty-photography/references/` | Photography template, complete ad JSON and adapter workflow, quality checklist, synthetic model notes |
 | `evals/evals.json` | Evaluation cases (including negative cases that should not trigger) |
-| `examples/` | A 12-image overview across six categories, and six complete cases: request, directions, final prompts and images |
+| `examples/` | Three ad-concept uses, a 12-image photography overview across six categories and six complete photography cases, with inputs, final prompts and images |
 
 The Skill itself is plain text and ships no sample model images (the sample image mentioned in the notes is not in the package; the Skill describes people in words). There is no pose catalogue or pose reference image; actions are left to the image model, stated in one sentence when the brief asks.
 
@@ -86,7 +86,9 @@ The Skill is written in English; the example pages are in Chinese. To get replie
 
 ## Examples
 
-Start with the overview: [six categories × 12 requests](examples/six-categories.md), one image per request, unselected, combined into one picture.
+**New: [Ad concepts — original template, existing packaging and exact text](examples/ad-concepts.md).** Three 3:4 images: lipstick, serum and lipstick. The page includes the four inputs or original request, the complete submitted JSON and each image. No reference images, retries or retouching were used in these three runs. The serum packaging came only from a written description; real-product fidelity was not tested.
+
+Photography overview: [six categories × 12 requests](examples/six-categories.md), one image per request, unselected, combined into one picture.
 
 `examples/` also holds six complete runs from one request to finished images. Directions, prompts and images are shown exactly as produced, each image made once and unselected (in the "Light collection" case the first shot was made again once after changing the model; the image with the earlier model is not included):
 

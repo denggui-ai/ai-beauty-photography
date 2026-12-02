@@ -4,9 +4,9 @@
 
 **给一款美妆产品和一句商业目标，它替你定创意方向、选虚构模特、规划整组镜头，再用 Codex 自带的图像生成出片。**
 
-![六张已公开案例：腮红膏、口红、卸妆油两个方向、香水两个方向](examples/images/hero.jpg)
+![上排三张带字广告概念图：原稿口红、已有包装精华、限定文字口红；下排三张无字摄影：腮红、卸妆油、香水](examples/images/hero.jpg)
 
-以上 6 张选自下方的公开案例（案例里每张只出 1 次、未修图）。[看全部案例](#案例) · [下载最新版](../../releases/latest) · [首次使用反馈](../../issues/new?template=first_use.md)
+上排是 v0.2.0 的三种带字广告用法，下排是默认无字摄影。展示的 6 张均未修图；每例的生成经过见案例页。[看新广告案例](examples/ad-concepts.md) · [看全部案例](#案例) · [下载最新版](../../releases/latest) · [首次使用反馈](../../issues/new?template=first_use.md)
 
 > A Codex Skill that directs commercial beauty photography: it turns a beauty product and a business goal into a cast synthetic model, a campaign plan and shot-by-shot direction, then uses Codex's built-in image generation and checks the results. English: [README.en.md](README.en.md).
 
@@ -81,13 +81,15 @@ unzip ai-beauty-photography-<版本>.zip
 | `ai-beauty-photography/USAGE.md` | 简短使用说明 |
 | `ai-beauty-photography/references/` | 摄影模板、完整广告原稿与适配流程、质检清单、合成模特样例说明 |
 | `evals/evals.json` | 评测用例（含不应触发的负例） |
-| `examples/` | 六品类 12 张总览，以及六个完整案例：需求、方向、最终提示词与成图 |
+| `examples/` | 三种带字广告用法、六品类 12 张摄影总览，以及六个完整摄影案例；含输入、最终提示词与成图 |
 
 Skill 本身是纯文字，不附带模特样例图（样例说明里提到的样例图不在包内，Skill 会用文字描述人物）；不含姿势目录和姿势参考图，动作交给生图模型，需求要求时用一句话写明。
 
 ## 案例
 
-先看全貌：[六个品类 × 12 个需求](examples/six-categories.md)，每个需求出 1 张、未挑选，12 张拼成一张图。
+**新增：[带字广告 · 原稿、已有包装与限定文字](examples/ad-concepts.md)**。口红、精华、口红各 1 张，均为 3:4；页面附四项输入或需求原话、实际完整 JSON 和成图。三张都没有参考图、重抽或修图；精华包装只按文字描述生成，未验证真实商品保真。
+
+摄影总览：[六个品类 × 12 个需求](examples/six-categories.md)，每个需求出 1 张、未挑选，12 张拼成一张图。
 
 `examples/` 里还有六个从一句需求到成图的完整过程，方向、提示词与成图均为原样输出，每张只出 1 次、未挑选（光的收藏一例的第 1 张因换模特重出过 1 次，换人前那张未收录）：
 
