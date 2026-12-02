@@ -2,12 +2,13 @@
 
 ## v0.2.0
 
+- More examples (2026-12-02): added one original-template ad each for fictional fragrance, blush and eyeshadow, with complete prompt downloads and author visual-check notes. Each was generated once; no retouching. Updated both README galleries. Extra brands, copy and registration symbols are unverified generated drafts. Runtime and release assets remain unchanged.
 - Gallery update (2026-12-02): published the three accepted ad-concept images with their inputs and complete submitted JSON; refreshed the README hero and Chinese/English example links. This documentation update leaves the runtime and release archive unchanged.
 - Added an optional beauty ad-concept route for explicitly requested readable brand/headline text. The full original JSON is preserved; the four inputs are filled mechanically. Ordinary photography remains text-free.
 - Existing packaging and exact-text restrictions receive a field-change summary and a complete adapted JSON in the same reply. Supporting copy is an unverified draft, and real SKU or print-ready text fidelity is not guaranteed.
 - Added the two runtime dependencies to the release allowlist and a packaging regression that fails when they are missing. Updated usage notes, both READMEs and six source evaluation cases.
 - Evidence: six explicit-loading text cases, focused adapter retests, three accepted ad images; 12 photography cases on both versions passed 72/72 text assertions each. All 12 candidate photos were saved, including one unchanged-prompt continuation after an output moderation block. Codex found no clear overall regression against historical images. Implicit triggering and fresh-host installation are unverified.
-- Release attachments include the runtime zip, its SHA-256 sidecar and a self-contained Chinese USER-GUIDE.html. The guide is outside the runtime payload. The initial release included no new example images; the later gallery update above publishes only the three approved images. Private test artifacts remain excluded.
+- Release attachments include the runtime zip, its SHA-256 sidecar and a self-contained Chinese USER-GUIDE.html. The guide is outside the runtime payload. The initial release included no new example images; subsequent gallery entries above record the published examples. Private test artifacts remain excluded.
 
 ## v0.1.9
 

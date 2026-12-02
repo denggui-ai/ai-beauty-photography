@@ -1,0 +1,85 @@
+{
+  "task": "Create a premium, photorealistic cinematic beauty and product advertisement.",
+
+  "user_inputs": {
+    "subject": "An original fictional adult East Asian female beauty model, approximately 27 years old, with medium-light warm skin, dark brown almond-shaped eyes, softly rounded cheeks, and a straight chin-length black bob.",
+    "pose": "She sits upright with relaxed shoulders and looks toward the camera. Her left hand holds an open blush compact beside her upper chest with the powder pan facing the camera. Her right hand rests naturally on her lap.",
+    "product_name": "映桃腮红",
+    "header": "把春天，轻轻拍上。"
+  },
+
+  "creative_direction": {
+    "concept": "Create an original luxury editorial advertising campaign with bold visual storytelling, realistic human details, premium product photography, and sophisticated art direction.",
+    "automatic_design": "Automatically generate the ideal advertising concept, environment, color palette, lighting, typography, styling, and supporting visual elements based on the subject and product."
+  },
+
+  "subject": {
+    "identity": "Generate the subject according to the user's description.",
+    "pose": "Follow the user-defined pose accurately.",
+    "expression": "Choose a natural, expressive facial expression that complements the campaign.",
+    "styling": "Automatically select fashionable clothing, accessories, hairstyle, and makeup appropriate to the product and overall visual concept.",
+    "realism": "Natural skin texture, realistic facial anatomy, detailed hair strands, authentic proportions, subtle imperfections, and lifelike expressions."
+  },
+
+  "product_design": {
+    "name": "映桃腮红",
+    "packaging": "Invent premium, realistic packaging appropriate to the product category.",
+    "branding": "Create an original brand identity, logo, typography, and packaging layout.",
+    "colors": "Automatically select complementary product colors based on the campaign's visual direction.",
+    "details": "Include realistic material finishes, reflections, shadows, cap details, labels, and packaging textures.",
+    "text_accuracy": "Keep the user-provided product name exactly as written. All additional packaging copy must be relevant, minimal, and legible."
+  },
+
+  "composition": {
+    "layout": "Create a visually striking commercial advertisement with strong foreground and background separation.",
+    "subject_placement": "Position the subject and product naturally according to the user-defined pose.",
+    "product_visibility": "Make the product clearly visible and visually prominent without obscuring important subject details.",
+    "camera": "Use an appropriate close-up, extreme close-up, medium close-up, or editorial perspective depending on the concept.",
+    "depth": "Natural optical depth, realistic perspective, and carefully controlled background separation."
+  },
+
+  "environment": {
+    "background": "Automatically generate a visually distinctive environment that complements the product and subject.",
+    "lighting": "Choose cinematic sunlight, dramatic directional lighting, soft studio illumination, or creative shadows depending on the concept.",
+    "atmosphere": "Build an immersive advertising environment with subtle visual storytelling and premium commercial appeal."
+  },
+
+  "typography": {
+    "main_header": "把春天，轻轻拍上。",
+    "headline_placement": "Integrate the main header into the composition using bold, sophisticated advertising typography.",
+    "supporting_copy": "Automatically generate short, relevant supporting text where appropriate.",
+    "design": "Use carefully selected fonts, scale, spacing, contrast, and alignment.",
+    "integration": "Typography should feel like an intentional part of the original art direction rather than an overlay."
+  },
+
+  "color_grading": {
+    "palette": "Automatically develop a cohesive color palette based on the product, subject, and campaign mood.",
+    "grading": "Premium commercial color grading with rich tones, realistic highlights, controlled contrast, and natural skin tones."
+  },
+
+  "photography": {
+    "style": "Ultra-photorealistic luxury beauty and commercial product photography.",
+    "lens": "Choose the most suitable 35mm, 50mm, or 85mm photographic perspective.",
+    "quality": "High-end advertising campaign, crisp product details, realistic reflections, natural skin texture, subtle film grain, and professional retouching restraint."
+  },
+
+  "output": {
+    "aspect_ratio": "3:4",
+    "resolution": "Ultra-high resolution",
+    "quality": "Premium commercial advertising quality",
+    "finish": "Visually cohesive, sophisticated, realistic, and publication-ready."
+  },
+
+  "strict_rules": [
+    "Preserve the exact user-defined subject and pose.",
+    "Use the exact user-defined product name.",
+    "Use the exact user-defined header.",
+    "Automatically generate all remaining creative and design decisions.",
+    "Make every campaign visually unique rather than repeating a fixed template.",
+    "Ensure product packaging looks physically realistic.",
+    "Avoid distorted hands, fingers, facial features, and product geometry.",
+    "Avoid generic AI aesthetics, excessive retouching, plastic skin, and artificial textures.",
+    "Do not introduce unrelated products or unnecessary promotional text.",
+    "Maintain professional advertising composition and visual hierarchy."
+  ]
+}
