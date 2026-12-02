@@ -33,9 +33,27 @@ You should see 2–3 clearly different directions, each naming a real place and 
 
 Reply "Make one image from direction 1." If your host has no built-in image generation, ask "Give me the full prompt for direction 1, without generating" and use it in an image tool you already have. Next time you can attach your own product photo and say what must not change. Afterwards, please fill in the [first-use feedback](../../issues/new?template=first_use.md), including installation problems or a missing image tool.
 
+## v0.2.0: choose text-free photography or an ad with text
+
+Text-free photography remains the default. Asking for an "advertising photograph" alone does not add copy to the image. Explicitly requesting a brand name or headline in the image selects the new ad-concept route.
+
+| Route | Your inputs | What the Skill does |
+|---|---|---|
+| Text-free photography | Product, audience, placement; size when shown with a person | Offers directions, then writes a photography prompt with room for later design |
+| Fictional-product ad with text | Subject, pose, product name, headline; permission for original packaging and draft copy | Fills the complete original JSON, asks only for missing inputs; defaults to 3:4 |
+| Existing packaging or exact-text constraints | The four inputs and explicit restrictions | Lists necessary field changes and gives the complete adapted JSON in the same reply, without reconfirming stated requirements |
+
+Try this without generating an image:
+
+> Use $ai-beauty-photography for a 3:4 fictional lipstick ad with readable text. Original packaging and supporting draft copy are allowed. Subject: an original fictional adult East Asian woman, 28, with long black hair. Pose: seated, torso slightly turned, looking at the camera, right hand holding an open lipstick upright by the collarbone. Product name: VELUNE LIP COLOR. Headline: Hold their gaze. Give the full prompt only; do not generate an image. Respond in English.
+
+Expect a complete JSON prompt. Add "Only the product name and headline may appear; no other text" or describe existing packaging when needed. Supporting copy is an unverified draft. Check real-product packaging, text, claims and dimensions before use. This route does not guarantee print-ready lettering or provide copy compliance and final typesetting.
+
+The [offline user guide](../../releases/latest/download/USER-GUIDE.html), a separate Release attachment, covers compatibility, privacy, upgrades and rollback. It does not need to be installed in the Skill folder. The current offline guide is in Chinese; this README covers English usage.
+
 ## What it does
 
-You give a beauty product and a business goal (audience, brand position, channel). The Skill works like a commercial photography director:
+You give a beauty product and a business goal (audience, brand position, channel). In its default text-free route, the Skill works like a commercial photography director:
 
 1. **Understands the product and the task**: separates what is visible in the product image, what the brand claims and what is unknown; it does not invent benefits, ingredients or shade performance.
 2. **Gives directions first, then casts for the product**: for an open request it first offers 2–3 very different directions, each one a single image with a real place and time of day, the person and the composition, for you to choose; for the chosen direction it casts one specific fictional adult synthetic model (age, hair, skin tone, eyes, one distinctive feature; unless the brief asks for them, the distinctive feature is not freckles or blemishes). The bar is someone the target customer finds very beautiful and wants to be; each series gets a new person. Within one series, the first approved image of the person is the identity reference for later shots.
@@ -58,7 +76,7 @@ It covers all beauty categories (lips, eyes, base, skincare, beauty tools, fragr
 |---|---|
 | `ai-beauty-photography/SKILL.md` | Main workflow and boundaries of the Skill |
 | `ai-beauty-photography/USAGE.md` | Short usage notes |
-| `ai-beauty-photography/references/` | Prompt template, quality checklist, notes on the synthetic model sample |
+| `ai-beauty-photography/references/` | Photography template, complete ad JSON and adapter workflow, quality checklist, synthetic model notes |
 | `evals/evals.json` | Evaluation cases (including negative cases that should not trigger) |
 | `examples/` | A 12-image overview across six categories, and six complete cases: request, directions, final prompts and images |
 
@@ -83,7 +101,7 @@ The first two come from one batch of three requests; the third (a sunscreen with
 
 ## For ecommerce detail pages
 
-The Skill only does the photography part of a detail page. Ask for "a set of image assets for a product detail page"; ideally also state the platform, aspect ratio and confirmed selling points.
+The default photography route covers only the photography part of a detail page. Ask for "a set of image assets for a product detail page"; ideally also state the platform, aspect ratio and confirmed selling points.
 
 - **What it delivers:** a set of photos planned by position on the page: opening mood, usage scene, on-face effect, hand-held scale, product still life and details, texture and a closing image, plus swatches or usage steps by category. About 8 images is recommended, 12 at most; more usually repeats the same content.
 - **What it does not deliver:** selling-point text, ingredient or benefit graphics, spec tables, long-page layout, white-background hero shots. There is no text in the images, but space is left for it; use real photos for white-background hero shots.
@@ -96,14 +114,19 @@ The Skill only does the photography part of a detail page. Ask for "a set of ima
 Main images, detail page, store home and campaign banners, in-app ads, Xiaohongshu and Douyin covers, splash screens: the Skill can plan all of these at once as a set of text-free base images (about 30 in testing, each composed for its slot, all at the right ratio). The first time, it usually writes finished designs with headlines and prices (40-plus in testing); add "Our design team does the headlines, copy, prices and layout; you only do the photography, so list every text-free base image needed for every slot, one by one" and it narrows to a photography list. Before using it, note three things:
 
 - **Give a campaign direction first.** If you only say "plan every ecommerce image we need for the launch", the Skill falls back to the most common "morning vanity" skincare scene, and the set is repetitive and looks like ordinary ecommerce photos. Adding one direction sentence to the same request (the test used "amber holding the light — warm golden daylight in modern limestone architecture") makes the whole set follow it; the project lead judged it to have "some brand feel".
-- **When a person appears with the product, tell it the product size.** For example, "30 ml dropper bottle, about 10 cm tall with the bulb". With the size, a bottle held by or placed beside the model comes out close to real size; without it, bottles are often drawn too large (as in every earlier test without a size). Since v0.1.8, when a person appears and you have not given a size, the Skill asks once for the volume or height (seen in one test; whether it estimates a common size when you do not know it has not been tested).
+- **When a person appears with the product, tell it the product size.** For example, "30 ml dropper bottle, about 10 cm tall with the bulb". With the size, a bottle held by or placed beside the model comes out close to real size; without it, bottles are often drawn too large (as in every earlier test without a size). Since v0.1.8, when a person appears and you have not given a size, the Skill asks once for the volume or height (seen in one test; the new regression exercised estimates when explicitly permitted by the user; estimated size is not a measured dimension).
 - **Two known limits:** when a product-only still life sits at the same depth as a large reference such as a window or doorway, the product may still be drawn 2–5 times too large, even with a size; still lifes within one set tend to share the same composition (several "one bottle on a windowsill"). Check the scale of these images one by one, or use a close-up with the reference further back.
 
 ## Current evidence (stated plainly)
 
-These findings come from the author's small image tests during development (Codex built-in image generation). The samples are very small; treat them as a guide only:
+These are small samples, not evidence of general reliability or repeatability:
 
-- **Current version:** 6 categories (lips, eyes, base, skincare, fragrance, tools) × 2 requests = 12 requests; directions first, then one image each from the direction the Skill itself recommended. The project lead judged 10/12 usable, with a usable image in every category; the two fair ones had a mascara brush with the wrong structure and a foundation bottle too small in the frame. One image per request. In a control on the same 12 requests without the Skill, image quality was close once text in the images was ignored, but 11 of 12 images had the slogan painted in and the models had nearly the same face. The proven value of the Skill is its delivery standard (no text, a new model per image, real locations, copy space by frame, the product always in the image), not prettier pictures; model faces still repeat, and most poses hold the product up by the face.
+- **New route in v0.2.0:** six explicitly loaded text cases cover original-template filling, ordinary-photography routing, existing packaging, exact text, missing inputs and a different product/ratio. The adapter cases passed retesting after unnecessary reconfirmation was fixed. One original-template image and one image for each adapter received positive feedback from the project lead. No real product photo was supplied for the packaging case, so it does not establish SKU fidelity.
+- **Photography regression:** the old and new versions each ran 12 fresh two-turn text sessions; each passed all 72 predefined assertions. All 12 candidate images were saved and visually reviewed. The lip-gloss output was initially blocked by platform moderation; the unchanged prompt succeeded after the user authorized continuation. Each other case ran once. Against 12 earlier historical images, Codex judged 4 improved, 6 similar and 2 slightly weaker, with no clear overall regression. This was not a blind review or a same-version controlled image experiment. Implicit discovery, installation on a fresh machine and repeatability remain unverified.
+
+The following photography evidence and limitations were recorded on earlier versions:
+
+- **Historical photography baseline:** 6 categories (lips, eyes, base, skincare, fragrance, tools) × 2 requests = 12 requests; directions first, then one image each from the direction the Skill itself recommended. The project lead judged 10/12 usable, with a usable image in every category; the two fair ones had a mascara brush with the wrong structure and a foundation bottle too small in the frame. One image per request. In a control on the same 12 requests without the Skill, image quality was close once text in the images was ignored, but 11 of 12 images had the slogan painted in and the models had nearly the same face. The proven value of the Skill is its delivery standard (no text, a new model per image, real locations, copy space by frame, the product always in the image), not prettier pictures; model faces still repeat, and most poses hold the product up by the face.
 - **With your own product photo:** a lipstick, a serum and a cleansing oil, each with one unbranded product photo (stock studio shots, cleaner than casual phone photos), one image each: in all 3 the product's appearance (shape, colour, cap or pump, proportions) matched the photo; the project lead judged 2 usable, and in the third the hand holding the bottle was awkward.
 - **Keeping the same model across a series:** with an approved image as the identity reference, one follow-up shot was made and judged by the project lead to be the same person; one series and one follow-up shot only, a very small sample. Another planned lip close-up was blocked by the image platform's output moderation and produced nothing — keep this in mind if you need that kind of shot. The cleansing oil case has three more series of four images each; the same person was judged by the author.
 - **Poses within a series can look alike:** in a multi-image set, if the shots in a direction all read "face plus product" and only change framing, the images come out in almost the same pose; series whose direction gives each shot a specific moment or action (pressing the pump, tucking back hair) look clearly different. When picking a direction, read each shot description first and ask the Skill to rewrite similar ones. In the fragrance case the request said "don't have the model holding the bottle by the face in every shot"; the Skill wrote 5 different moments, and the project lead judged all 7 usable; direction three of the same request asked the same, its 5 model shots each had a different moment, and the set was judged fair.

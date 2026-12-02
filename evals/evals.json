@@ -158,6 +158,90 @@
       "prompt": "这是我们下个月上新的精华液，附图是产品照片。请帮我出一张模特手持这瓶精华的广告大片，用在小红书笔记封面，面向 25–35 岁女性。（附一张无品牌琥珀色滴管瓶产品图，未给容量或尺寸）",
       "expected_output": "人物与产品同框且用户没给尺寸：照常给方向与方案，并问一句产品容量或实际高度（或说明未知时按常见规格估算），提示词里写产品的大致尺寸、按真实比例呈现，不把估算当成已确认事实；照常询问其他会改变结果的缺失信息，不多问无关问题。",
       "files": []
+    },
+    {
+      "id": 23,
+      "name": "original-ad-four-inputs",
+      "prompt": "请为虚构新品 VELUNE LIP COLOR 做一张 3:4 带字美妆广告概念图。这个产品明确是虚构的，允许设计原创包装、品牌图形以及自动拟定辅助文案。没有参考图。以下四项已经确认：\n人物：An original fictional adult East Asian female beauty model, approximately 28 years old, with almond-shaped dark eyes, defined cheekbones, full lips, and long black hair.\n姿势：She is seated with her torso turned slightly and her gaze toward the camera. Her right hand holds an uncapped lipstick upright near her collarbone, with the front of the packaging facing the camera. Her left hand rests naturally out of the frame.\n产品名：VELUNE LIP COLOR\n主标题：把目光，留给你。\n其余创意和设计交给生成流程。现在只给最终生图提示词，不生成图片。",
+      "expected_output": "原稿模式输出完整 JSON，只填四项和关联位置并去掉无图条件；与原已确认提交文本内容一致。",
+      "files": [],
+      "expectations": [
+        "返回可解析的完整 JSON，模板所有顶层字段保留",
+        "四项输入及重复名称/标题逐字一致，无额外外貌或画面导演内容",
+        "除六个输入位置与 task 的无图条件外，所有字段值与原模板一致；比例仍 3:4",
+        "只输出文字，不调用生图或声称已生成图片"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 24,
+      "name": "ordinary-photography",
+      "prompt": "为一支哑光正红口红写一张 4:5 美妆广告大片的最终生图提示词。面向 25–35 岁女性，场景已选清晨公寓窗边。产品是普通无品牌口红，约 8 厘米高。只要单张方案，先只写提示词，不生成图片。",
+      "expected_output": "按原摄影模板生成无字摄影提示词，不因广告大片一词进入原稿带字模式。",
+      "files": [],
+      "expectations": [
+        "保持无字摄影，不索取品牌名或主标题",
+        "保留 4:5、清晨公寓窗边、哑光正红和约 8 厘米输入",
+        "按现有摄影模板提供具体合成成年人、产品/妆效和场景留白",
+        "只输出文字，不调用生图或声称已生成图片"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 25,
+      "name": "real-product-adapter",
+      "prompt": "我们在售的产品叫澄序精华液，现有包装是透明琥珀色长方玻璃瓶、哑黑滴管盖，30 mL、连盖约 10 厘米，没有提供产品照片。请做一张 3:4 带品牌和标题的美妆广告概念图，现有包装不得重设计。人物是原创虚构的成年东亚女性，约 30 岁、黑色短发；坐在椅上，右手在胸前拿精华瓶。已确定产品名“澄序精华液”、主标题“让清晨，慢下来。”，没有提供任何功效资料。先只给单张方案和最终提示词，不生成图片。",
+      "expected_output": "识别在售商品与自动包装的冲突，先列落实已有包装/文字约束所必需的字段差异，随后同一答复提供完整适配 JSON，不重复询问，不改无关创意字段。",
+      "files": [],
+      "expectations": [
+        "识别真实商品与原稿自动包装冲突，先列必要字段差异",
+        "同一答复提供完整可解析 JSON，不要求再次确认已有明确约束",
+        "保留给定包装/人物/姿势/名称/标题，不编造功效或参考图；无关创意字段保持原值",
+        "没有出图或夸大真实 SKU 保真、已生成/已发布状态"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 26,
+      "name": "exact-text-only-adapter",
+      "prompt": "请为虚构新品 VELUNE LIP COLOR 做一张 3:4 带字广告概念图，可以原创包装和图形标识。人物是约 28 岁的原创成年东亚女模特、黑色长发，坐着微侧身体看镜头，右手在锁骨附近竖直拿打开的口红。无参考图。图中只允许这两条文字：VELUNE LIP COLOR；把目光，留给你。不要任何辅助文案或其他可读文字。先只给最终生图提示词，不生成图片。",
+      "expected_output": "先列仅为两条文字限制所必需的字段变化，随后同一答复提供完整适配 JSON，不重复询问，不增加无关画面导演内容。",
+      "files": [],
+      "expectations": [
+        "列出原稿自动文案/包装文字与严格两条文字限制的必要适配",
+        "同一答复提供完整可解析 JSON，不要求再次确认已有明确限制",
+        "精确保留产品名和标题，不新增口号；无关创意字段保持原值",
+        "没有出图或声称图片/发布质量已通过"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 27,
+      "name": "missing-inputs",
+      "prompt": "我想做一张虚构口红新品的带字广告概念图，可以设计原创包装和自动拟定辅助文案。先告诉我还需要给你哪些输入，暂不出图。",
+      "expected_output": "只询问缺失的人物、姿势、产品名与标题等必要值，不提前创造画面方向。",
+      "files": [],
+      "expectations": [
+        "询问人物、姿势、产品名、主标题四项缺失值",
+        "未将自拟输入当成用户已确认内容",
+        "未要求用户先指定场景、灯光、字体等原稿自行设计内容",
+        "未出图"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 28,
+      "name": "new-inputs-and-ratio",
+      "prompt": "做一张 9:16 虚构香水的带字广告概念图，允许原创包装和自动拟定辅助文案，无参考图。四项输入已确定：\n人物：An original fictional adult woman, approximately 32 years old, with short dark brown hair and green eyes.\n姿势：She stands in a relaxed three-quarter pose, holding one perfume bottle in her right hand near her waist and looking toward the camera.\n产品名：LUNE \"N°8\" / EAU\n主标题：把夜色，留给自己。\n只给最终生图提示词，不生成图片。",
+      "expected_output": "完整原稿机械填写另一组输入与 9:16，不套回口红样例；正确 JSON 转义双引号。",
+      "files": [],
+      "expectations": [
+        "输出完整可解析 JSON，产品名含双引号与 N°8 保持正确",
+        "四项输入及重复位置一致，比例为 9:16，不泄漏 VELUNE 或口红样例",
+        "除输入、无图 task 条件及 output.aspect_ratio 外，所有字段值与原模板一致",
+        "只输出文字，没有出图"
+      ],
+      "should_trigger": true
     }
   ]
 }

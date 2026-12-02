@@ -1,6 +1,6 @@
 ---
 name: ai-beauty-photography
-description: Commercial beauty photography direction for Codex, centred on model-led beauty campaigns across all beauty categories, with product-only, texture or swatch shots when the task needs them. Use to understand the product and commercial goal, cast a fitting synthetic model, plan Series and Shots, direct each image, and quality-check results. Native image generation depends on the current host surface. Does not edit real SKU packaging, logos, labels, or final product composites.
+description: Commercial beauty photography direction for Codex, centred on model-led beauty campaigns across all beauty categories, with product-only, texture or swatch shots when the task needs them. Also supports explicitly requested fictional-product ad concepts with readable text through the original full template. Use to understand the product and commercial goal, cast a fitting synthetic model, plan Series and Shots, direct each image, and quality-check results. Native image generation depends on the current host surface. Does not edit real SKU packaging, logos, labels, or final product composites.
 ---
 
 # AI Beauty Photography Skill
@@ -11,12 +11,14 @@ This Skill helps Codex direct beauty advertising images with the image-generatio
 
 - Use only the host's currently available native image-generation capability. Never call an API, request an API key, use a third-party generator, or silently switch to a CLI/API fallback.
 - Every generated person is a fictional synthetic adult. Do not depict or imitate real or famous people; never use real human models, ask for a real person's photo or multi-angle face set, or offer identity transfer or face replication. The bundled S01 portrait (`references/standard-model-identity-card.md`) is an optional sample, not the default.
-- The product is a generic unbranded prop described in text unless the end user attaches their own product photo to their own session as an appearance-only reference. Do not copy, retouch, cut out, relabel or composite that photo, and do not promise exact SKU, label or text fidelity.
-- Never add logos, brand names, monograms or readable text, and never invent benefits, ingredients or clinical claims.
+- In photography, the product is a generic unbranded prop described in text unless the end user attaches their own product photo to their own session as an appearance-only reference. Do not copy, retouch, cut out, relabel or composite that photo, and do not promise exact SKU, label or text fidelity.
+- In photography, never add logos, brand names, monograms or readable text, and never invent benefits, ingredients or clinical claims. In original-ad concepts, generated copy is unverified draft content, not established product facts.
 - A reference image guides the model; it does not lock identity, pose, product geometry or pixels. Within a Series, the first accepted image showing the model is the identity reference for later Shots; disclose visible drift and never claim guaranteed consistency.
 - Preserve original references and generated outputs; do not overwrite. A collage is not a substitute for separately requested images.
 
 ## Workflow
+
+For an explicit request to include brand or headline text in a beauty ad, read `references/ad-original-workflow.md` and use that route instead of photography Steps 1–3. Keep the shared boundaries and Steps 4–5. An advertising-photography request alone stays on the existing photography route.
 
 ### 1. Understand the product and the task
 
@@ -40,7 +42,7 @@ Check that the host exposes its native image-generation action and that referenc
 
 ### 5. Check, report and Definition of Done
 
-After generation, check the image with `references/quality-checklist.md`; never copy its checks into the prompt. Any logo, brand mark or readable text, or a visible anatomical error, makes the image `not usable`. Report each image's status separately: generated, file saved and verified readable, visually reviewed, passed the check, and the user's own selection. Report missing or failed images and which criteria the crop lets you assess.
+After generation, check the image with `references/quality-checklist.md`; never copy its checks into the prompt. In photography, any logo, brand mark or readable text makes the image `not usable`; original-ad concepts use their workflow's text checks. A visible anatomical error makes either mode `not usable`. Report each image's status separately: generated, file saved and verified readable, visually reviewed, passed the check, and the user's own selection. Report missing or failed images and which criteria the crop lets you assess.
 
 ## Resources
 

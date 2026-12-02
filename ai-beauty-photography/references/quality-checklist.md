@@ -17,7 +17,7 @@ Any critical failure makes an image `not usable`; otherwise rate it `commercial-
 
 - **Identity:** where a Series identity reference exists, is the person recognizably consistent with it, including in non-front views? Record drift; never claim a face lock. Is the subject clearly an adult?
 - **Body and hands:** trace each visible arm from shoulder to fingertips. Do body orientation, head direction and hand placement match the requested pose? Are limbs and fingers anatomically plausible, and is the subject's own left/right hand correct when specified (not the viewer's)? Is the grip, contact or application with the product physically plausible (no floating, fused fingers or impossible penetration)? Distinguish occlusion and intentional crops from missing or deformed parts.
-- **Product:** correct generic prop archetype and orientation; no accidental logo, brand, readable fake SKU text or package redesign.
+- **Product:** in photography, correct generic prop archetype and orientation; no accidental logo, brand, readable fake SKU text or package redesign. Original-ad concepts may invent fictional packaging and branding; apply their workflow's text checks instead.
 - **Composition:** does the crop serve the declared placement? Is requested copy space clear and usable? Are requested body parts and the product inside the frame with a safe margin?
 - **Photographic quality:** natural skin texture, coherent light, shadow and background, plausible glass/plastic/metal texture, no unintended extra objects.
 
