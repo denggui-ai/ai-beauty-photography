@@ -1,15 +1,9 @@
-# Original ad-concept workflow
+# Original ad concept
 
-Use this route for one explicitly fictional product with readable brand/headline text and permission for original packaging plus draft copy. For real-product fidelity or exact-text-only requests, list necessary field changes, then provide the complete adapted JSON in the same reply: explicit user constraints authorize those changes. Preserve unaffected fields. Ask only about extra changes or missing inputs, permission or fictional status.
+Use the full original template for an explicitly fictional product with requested text and permission for original packaging and draft copy. For existing packaging or exact-text-only constraints, list necessary changes and deliver the complete adapted JSON in the same reply. Preserve unaffected fields. Ask only about missing inputs, fictional status, permission or additional changes.
 
-Read `references/ad-original.json` in full. Fill only the four supplied or confirmed inputs; ask for missing values:
+Read `references/ad-original.json` in full. Fill the supplied subject and pose verbatim, both product-name slots, and both headline slots (`user_inputs.header` and `typography.main_header`). Without a reference, remove only ` using the uploaded reference image as visual inspiration` from `task`. Otherwise keep it and attach the visual reference. Change only `output.aspect_ratio` for explicitly requested ratios other than 3:4.
 
-- Subject and pose: their slots, without elaboration.
-- Product name: both matching slots.
-- Headline: both MAIN HEADER and HEADER slots.
-- No reference: remove only ` using the uploaded reference image as visual inspiration` from `task`. With a visual-inspiration image, retain that clause and attach it.
-- Ratio: retain 3:4 unless explicitly requested otherwise; change only `output.aspect_ratio`.
+For fictional original packaging restricted to name and headline, run `python3 "$checker" ad-exact-text brief.json`. Resolve `scripts/campaign.py` beside SKILL.md. The brief takes literal `subject`, `pose`, `product_name`, `header` strings and optional `has_reference` and `aspect_ratio`. Show the entire JSON object to the user verbatim, including `field_changes` and the complete `image_prompt`, even for “final prompt only”. When generating, submit and save only the value of `image_prompt` as the generation prompt. Without Python, compare original and final values and return the same two fields. Keep counts, wrapping and placement open unless specified. For other constraints, adapt the original manually as described in the first paragraph.
 
-Preserve all other field values and submit the complete JSON. Skip photography Steps 1–3; add no scene, styling, light, layout or packaging decisions. Check for unauthorized substitutions and save the actual prompt with the result. Any other edit follows the adapter process above.
-
-Use shared Steps 4–5. Judge overall advertising quality, anatomy, scale and materials. Check exact name/headline; fictional branding is permitted. Record generated supporting copy as unverified draft text awaiting confirmation. Report the user's visual selection separately; never infer publication readiness.
+Preserve every other field. For ad routes that return a standalone prompt, submit and save that complete prompt JSON when generating. Leave scene, style, light, layout and packaging to the template. Follow shared series confirmation and Steps 4–5. Review advertising quality, anatomy, scale, materials and literal product name/headline. Fictional branding is permitted. Mark supporting copy as unverified draft. Record user selection separately.

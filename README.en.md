@@ -10,7 +10,7 @@ The top row shows new fragrance, blush and eyeshadow ad examples made with v0.2.
 
 ## Get started in three steps
 
-You need Codex. The Skill is a set of plain-text instructions that your agent reads; it includes no model, API key or image credits. **The first request makes no image, so you can see how it thinks first.**
+You need Codex. The package contains photography instructions and an optional local Python script. Image generation uses your host account and credits. **The first request gives you a choice of directions.**
 
 **1. Install**
 
@@ -51,6 +51,8 @@ Expect a complete JSON prompt. Add "Only the product name and headline may appea
 
 The [offline user guide](../../releases/latest/download/USER-GUIDE.html), a separate Release attachment, covers compatibility, privacy, upgrades and rollback. It does not need to be installed in the Skill folder. The current offline guide is in Chinese; this README covers English usage.
 
+Multi-image shoots save a local `campaign.json`. After you choose a direction, the Skill uses Python 3 to validate the plan and display the shot list. Each generated image goes through the local check before visual review. Pillow enables full decoding and RapidOCR enables offline text checks. The report identifies skipped checks. For a fictional ad restricted to the product name and headline, you receive both `field_changes` and `image_prompt`. Only `image_prompt` is submitted and saved as the generation prompt.
+
 ## What it does
 
 You give a beauty product and a business goal (audience, brand position, channel). In its default text-free route, the Skill works like a commercial photography director:
@@ -80,7 +82,7 @@ It covers all beauty categories (lips, eyes, base, skincare, beauty tools, fragr
 | `evals/evals.json` | Evaluation cases (including negative cases that should not trigger) |
 | `examples/` | Six ad-concept images, a 12-image photography overview across six categories and six complete photography cases, with inputs, final prompts and images |
 
-The Skill itself is plain text and ships no sample model images (the sample image mentioned in the notes is not in the package; the Skill describes people in words). There is no pose catalogue or pose reference image; actions are left to the image model, stated in one sentence when the brief asks.
+The Skill describes fictional models and actions in words. The package includes a written sample identity card. Model photographs, a pose catalogue and pose reference images are outside the package.
 
 The Skill is written in English; the example pages are in Chinese. To get replies in English, say so in your request, as in step 2.
 
@@ -125,6 +127,7 @@ Main images, detail page, store home and campaign banners, in-app ads, Xiaohongs
 
 These are small samples, not evidence of general reliability or repeatability:
 
+- **Text delivery in v0.4.2.** The three existing-packaging replies preserved the product and packaging. One added an unrequested ban on freckles and blemishes. All three exact-text ads returned the complete prompt. Two also showed every field change and one omitted the change list. These runs generated no images.
 - **New route in v0.2.0:** six explicitly loaded text cases cover original-template filling, ordinary-photography routing, existing packaging, exact text, missing inputs and a different product/ratio. The adapter cases passed retesting after unnecessary reconfirmation was fixed. One original-template image and one image for each adapter received positive feedback from the project lead. No real product photo was supplied for the packaging case, so it does not establish SKU fidelity.
 - **Photography regression:** the old and new versions each ran 12 fresh two-turn text sessions; each passed all 72 predefined assertions. All 12 candidate images were saved and visually reviewed. The lip-gloss output was initially blocked by platform moderation; the unchanged prompt succeeded after the user authorized continuation. Each other case ran once. Against 12 earlier historical images, Codex judged 4 improved, 6 similar and 2 slightly weaker, with no clear overall regression. This was not a blind review or a same-version controlled image experiment. Implicit discovery, installation on a fresh machine and repeatability remain unverified.
 
